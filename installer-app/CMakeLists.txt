@@ -26,7 +26,7 @@ target_sources(FupInstaller PRIVATE Main.cpp)
 target_compile_definitions(FupInstaller PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
 if(MSVC)
     target_compile_options(FupInstaller PRIVATE /utf-8)
-    target_sources(FupInstaller PRIVATE admin.manifest)   # copying into Program Files needs admin
+    target_link_options(FupInstaller PRIVATE "/MANIFESTUAC:level='requireAdministrator'")   # copying into Program Files needs admin
 endif()
 target_link_libraries(FupInstaller
     PRIVATE FupInstallerData juce::juce_gui_extra

@@ -45,7 +45,7 @@ jobs:
 
   macos:
     if: github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || contains(inputs.jobs, 'macos')
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build (universal arm64 + x86_64)
