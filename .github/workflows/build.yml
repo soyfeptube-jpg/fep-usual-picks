@@ -4,11 +4,16 @@ name: Build FUP
 
 on:
   workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Which builds: all, or a list like macos,windows"
+        default: all
   push:
     tags: [ "v*" ]
 
 jobs:
   linux:
+    if: github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || contains(inputs.jobs, 'linux')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +44,8 @@ jobs:
         with: { name: ui-screenshots, path: verify-out/*.png }
 
   macos:
-    runs-on: macos-14
+    if: github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || contains(inputs.jobs, 'macos')
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Build (universal arm64 + x86_64)
@@ -55,6 +61,7 @@ jobs:
         with: { name: macos, path: dist/*.dmg }
 
   windows:
+    if: github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || contains(inputs.jobs, 'windows')
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
