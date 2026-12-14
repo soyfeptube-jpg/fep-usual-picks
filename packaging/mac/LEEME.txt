@@ -1,0 +1,16 @@
+FUP - fep's usual picks   (by Fep)
+==================================
+
+1. Abrí "FUP Installer".
+   Si la Mac dice que no puede verificar al desarrollador:
+   Ajustes del Sistema > Privacidad y seguridad > bajá hasta el final > "Abrir igualmente".
+   (Pasa una sola vez. Es porque el instalador no está firmado con una cuenta paga de Apple.)
+2. Elegí los plugins (o todos) y tocá "Instalar seleccionados".
+3. Abrí tu DAW y buscá "FUP" (fabricante: Fep).
+   - Logic / GarageBand: usan Audio Unit (AU).
+   - Ableton, Cubase, FL Studio, Reaper, Studio One: usan VST3.
+
+Se instalan en tu usuario (no hace falta contraseña):
+  ~/Library/Audio/Plug-Ins/VST3   y   ~/Library/Audio/Plug-Ins/Components
+
+Para desinstalar: abrí el instalador, elegí los plugins y tocá "Desinstalar".
